@@ -103,6 +103,14 @@ if len(raw) >= 0.7 * len(old["bto"]):
             ll = (prev[9] if prev else None) or point(name) or KNOWN_SITES.get(name)
         bto.append([label, x["PROJECT_TYPE"], x["LAUNCH_DATE"][:7], (x["ESTIMATED_TOP"] or "")[:7],
                     (x["ESTIMATED_DELAYED_TOP"] or "")[:7], x["REMARKS"] or "", roads, blks, postals, ll])
+    # BTO HQ sometimes drops a project for a day or for good (Plantation Edge on 16 Nov 2026,
+    # Heart of Yew Tee on 29 Nov 2026, neither complete). Keep yesterday's row so nobody's BTO vanishes
+    # from the app; completion still only comes from HDB's list or a verified override.
+    labels = {r[0] for r in bto}
+    for r in old["bto"]:
+        if r[0] not in labels:
+            print("BTO: not on BTO HQ today, kept previous row for", r[0])
+            bto.append(r)
 else:
     print("BTO source looks broken, keeping previous data")
     bto = old["bto"]

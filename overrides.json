@@ -1,6 +1,7 @@
 {
   "Condo:Hillock Green": {
-    "top": "2026-09", "keys": "2026-10",
+    "top": "2026-09",
+    "keys": "2026-10",
     "how": "owners and agent listings",
     "src": "https://www.propertyguru.com.sg/property-for-sale/at-hillock-green-25600",
     "checked": "2026-10-17"
@@ -60,7 +61,8 @@
     "checked": "2026-10-17"
   },
   "Condo:Newport Residences": {
-    "launch": "2026-01", "est": "2030-03",
+    "launch": "2026-01",
+    "est": "2030-03",
     "how": "launched 31 Jan 2026 (CDL); expected TOP Q1 2030",
     "src": "https://www.cdl.com.sg/newsroom/strong-debut-for-newport-residences-first-city-centre-launch-of-2026-sells-57-of-units-on-launch-weekend",
     "checked": "2026-10-17"
@@ -84,7 +86,8 @@
     "checked": "2026-10-17"
   },
   "Condo:The Sen": {
-    "launch": "2025-11", "est": "2030-08",
+    "launch": "2025-11",
+    "est": "2030-08",
     "how": "launched 15 Nov 2025; expected TOP Aug 2030",
     "src": "https://www.jjproperty.com.sg/launched/the-sen/",
     "checked": "2026-10-17"
@@ -114,7 +117,8 @@
     "checked": "2026-10-18"
   },
   "Condo:The Serra Residences": {
-    "launch": "2026-10", "est": "2030-12",
+    "launch": "2026-10",
+    "est": "2030-12",
     "how": "Far East Organization: launched 16 Oct 2026, expected TOP Q4 2030 (also reported by EdgeProp)",
     "src": "https://www.malaymail.com/news/money/mediaoutreach/2026/10/02/far-east-organization-unveils-the-serra-residences/491458",
     "checked": "2026-10-18"
@@ -125,12 +129,82 @@
     "src": "https://www.newlaunchesreview.com/sophia-meadows/",
     "checked": "2026-10-18"
   },
-  "Condo:Grand Dunman": {"top": "2026", "how": "a Stacked Homes report (2 Sep 2026) that owners had already collected their keys, ahead of the developer's own Sep to Oct 2026 target, and many rental listings marked ready to move in from Sep 2026. The exact TOP month has not been published", "src": "https://stackedhomes.com/new-condo-owners-get-their-keys-2-months-earlier-new-process-saving-thousands-rent/", "checked": "2026-11-09"},
-  "Condo:Lumina Grand": {"top": "2026-04", "how": "developer CDL's construction page (\"Obtained in April 2026\") and EdgeProp (13 Aug 2026)", "src": "https://www.cdlhomes.com.sg/construction/amp/", "checked": "2026-11-09"},
-  "Condo:Altura": {"top": "2026-02", "how": "HDB's list of EC Temporary Occupation Permits (TOP 3 Feb 2026)", "src": "https://www.hdb.gov.sg/cs/infoweb/-/media/doc/EAPG-CSC/List-of-EC-Temporary-Occupation-Permit_11_Feb_2026.pdf", "checked": "2026-11-09"},
-  "Condo:Nava Grove": {"est": "2028-03", "how": "developer Sinar Mas Land (24 Sep 2026, topping out): expected TOP in the first quarter of 2028; The Edge Singapore says the same", "src": "https://www.sinarmasland.com/news/nava-grove-reaches-topping-out-milestone-with-99-of-homes-sold", "checked": "2026-11-15"},
-  "Condo:Springleaf Residence": {"est": "2029-12", "how": "expected TOP in the second half of 2029 (Stacked Homes; 99.co, which gives 31 Dec 2031 only as the legal vacant-possession date)", "src": "https://stackedhomes.com/springleaf-mega-launch-941-units-from-878k/", "checked": "2026-11-15"},
-  "Condo:Thomson Reserve": {"est": "2030-12", "how": "UOL and CapitaLand news release (15 Oct 2026): previews from 17 Oct, launch 31 Oct 2026, expected TOP 2H 2030", "src": "https://www.capitaland.com/en/about-capitaland/newsroom/news-releases/international/2026/october/cld-unveil-thomson-reserve.html", "checked": "2026-11-15"},
-  "Condo:Lucerne Grand": {"est": "2030-12", "how": "CDL: sales began 3 Oct 2026; Stacked Homes review (18 Sep 2026): expected TOP 2030", "src": "https://stackedhomes.com/lucerne-grand-condo-review/", "checked": "2026-11-15"},
-  "Condo:Amberwood at Holland": {"est": "2030-06", "how": "preview 11 Sep, sales launch 26 Sep 2026; expected TOP June 2030 (Propwise 17 Oct 2026; Stacked Homes 12 Sep 2026 gives 2030)", "src": "https://www.propwise.sg/amberwood-at-holland-new-launch-review/", "checked": "2026-11-15"}
+  "Condo:Grand Dunman": {
+    "top": "2026",
+    "how": "a Stacked Homes report (2 Sep 2026) that owners had already collected their keys, ahead of the developer's own Sep to Oct 2026 target, and many rental listings marked ready to move in from Sep 2026. The exact TOP month has not been published",
+    "src": "https://stackedhomes.com/new-condo-owners-get-their-keys-2-months-earlier-new-process-saving-thousands-rent/",
+    "checked": "2026-11-09"
+  },
+  "Condo:Lumina Grand": {
+    "top": "2026-04",
+    "how": "developer CDL's construction page (\"Obtained in April 2026\") and EdgeProp (13 Aug 2026)",
+    "src": "https://www.cdlhomes.com.sg/construction/amp/",
+    "checked": "2026-11-09"
+  },
+  "Condo:Altura": {
+    "top": "2026-02",
+    "how": "HDB's list of EC Temporary Occupation Permits (TOP 3 Feb 2026)",
+    "src": "https://www.hdb.gov.sg/cs/infoweb/-/media/doc/EAPG-CSC/List-of-EC-Temporary-Occupation-Permit_11_Feb_2026.pdf",
+    "checked": "2026-11-09"
+  },
+  "Condo:Nava Grove": {
+    "est": "2028-03",
+    "how": "developer Sinar Mas Land (24 Sep 2026, topping out): expected TOP in the first quarter of 2028; The Edge Singapore says the same",
+    "src": "https://www.sinarmasland.com/news/nava-grove-reaches-topping-out-milestone-with-99-of-homes-sold",
+    "checked": "2026-11-15"
+  },
+  "Condo:Springleaf Residence": {
+    "est": "2029-12",
+    "how": "expected TOP in the second half of 2029 (Stacked Homes; 99.co, which gives 31 Dec 2031 only as the legal vacant-possession date)",
+    "src": "https://stackedhomes.com/springleaf-mega-launch-941-units-from-878k/",
+    "checked": "2026-11-15"
+  },
+  "Condo:Thomson Reserve": {
+    "est": "2030-12",
+    "how": "UOL and CapitaLand news release (15 Oct 2026): previews from 17 Oct, launch 31 Oct 2026, expected TOP 2H 2030",
+    "src": "https://www.capitaland.com/en/about-capitaland/newsroom/news-releases/international/2026/october/cld-unveil-thomson-reserve.html",
+    "checked": "2026-11-15"
+  },
+  "Condo:Lucerne Grand": {
+    "est": "2030-12",
+    "how": "CDL: sales began 3 Oct 2026; Stacked Homes review (18 Sep 2026): expected TOP 2030",
+    "src": "https://stackedhomes.com/lucerne-grand-condo-review/",
+    "checked": "2026-11-15"
+  },
+  "Condo:Amberwood at Holland": {
+    "est": "2030-06",
+    "how": "preview 11 Sep, sales launch 26 Sep 2026; expected TOP June 2030 (Propwise 17 Oct 2026; Stacked Homes 12 Sep 2026 gives 2030)",
+    "src": "https://www.propwise.sg/amberwood-at-holland-new-launch-review/",
+    "checked": "2026-11-15"
+  },
+  "Condo:The Botany at Dairy Farm": {
+    "top": "2026-01",
+    "how": "developer Sim Lian's buyer FAQ (uploaded Jan 2026) says \"Yes, TOP has been obtained\"; its Nov 2025 FAQ still said TOP was anticipated by Q1 2026. The exact TOP date is not published, so Jan 2026 is when it was reported",
+    "src": "https://www.simlian.com.sg/cms/wp-content/uploads/2026/01/The-Botany-at-Dairy-Farm-FAQ.pdf",
+    "checked": "2026-11-29"
+  },
+  "Condo:Sceneca Residence": {
+    "top": "2026",
+    "how": "several dated rental listings: \"Newly TOP\", \"collecting keys in April, ready to move in May\" (PropertyGuru, listed 31 Mar 2026), \"Ready to move in\" (13 Jul 2026), \"Available for immediate occupancy\" (20 Aug 2026); EdgeProp's project page says completed in 2026. The developer has not published the TOP month",
+    "src": "https://www.propertyguru.com.sg/listing/for-rent-sceneca-residence-500090539",
+    "checked": "2026-11-29"
+  },
+  "Condo:The Myst": {
+    "top": "2026",
+    "how": "several dated listings: \"Just TOP\", \"keys on hand\" (PropertyGuru rental, listed 28 Sep 2026), \"TOP obtained\" (SRX, Sep 2026; PropertyGuru sale, listed 13 Nov 2026). The listings' 'TOP Feb 2029' field is the legal latest date. The developer has not published the TOP month",
+    "src": "https://www.propertyguru.com.sg/listing/for-sale-the-myst-500322232",
+    "checked": "2026-11-29"
+  },
+  "Condo:Lentor Gardens Residences": {
+    "est": "2030-12",
+    "how": "EdgeProp launch-day report (19 Jul 2026): \"Temporary Occupation Permit (TOP) is expected in December 2030\"; an agent guide (updated 13 Nov 2026) also gives TOP Dec 2030. The Sep 2029 date we had came from EdgeProp's project listing",
+    "src": "https://www.edgeprop.sg/amp/property-news/lentor-gardens-residences-sells-54-units-launch-day-average-2350-psf",
+    "checked": "2026-11-29"
+  },
+  "Condo:Faber Residence": {
+    "est": "2029-12",
+    "how": "GuocoLand previewed it from 3 Oct 2025 and sales opened 18 Oct 2025 (EdgeProp 30 Sep 2025; 99.co; EdgeProp's Oct 2025 sales report lists it among the month's launches). EdgeProp: \"expected to be completed in 2029\"; 99.co gives estimated TOP Q1 2029 (31 Dec 2030 is the legal vacant-possession date)",
+    "src": "https://www.edgeprop.sg/property-news/guocolands-faber-residence-clementi-launches-1995-psf",
+    "checked": "2026-11-29"
+  }
 }

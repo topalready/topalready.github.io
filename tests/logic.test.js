@@ -20,7 +20,7 @@ const bto = (launch, ecd, delayed = "") => ({ kind: "BTO", name: "Test", launch,
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok -", name); };
 
 t("percentage is time elapsed, clamped 0-100", () => {
-  assert.ok(Math.abs(stats(bto(ymOff(-12), ymOff(12))).pct - 50) < 3);
+  assert.ok(Math.abs(stats(bto(ymOff(-12), ymOff(12))).pct - 50) < 5);  // within one month (~4%): "now" can be any day of the month
   assert.strictEqual(stats(bto(ymOff(-48), ymOff(-2))).pct, 100);
   assert.strictEqual(stats(bto(ymOff(2), ymOff(40))).pct, 0);
   assert.strictEqual(stats(bto("", ymOff(40))).pct, null);
