@@ -1,0 +1,46 @@
+name: Record the app for Reels
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Folder name for this recording (e.g. 2026-12-03-woodgrove)"
+        required: true
+      query:
+        description: "What to type in the search box"
+        required: true
+      name:
+        description: "Exact project name to tap in the results"
+        required: true
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser and ffmpeg
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Record
+        env:
+          TAG: ${{ github.event.inputs.tag }}
+          QUERY: ${{ github.event.inputs.query }}
+          NAME: ${{ github.event.inputs.name }}
+        run: python scripts/posts/record.py "$TAG" "$QUERY" "$NAME"
+      - name: Save the recording to the "recordings" branch
+        # Kept off main on purpose: videos are big, and main is what gets published as the site.
+        env:
+          TAG: ${{ github.event.inputs.tag }}
+        run: |
+          mkdir /tmp/out && cd "social/recordings/$TAG" && rm -rf frames frames.txt && cd - && mv "social/recordings/$TAG" /tmp/out/
+          cd /tmp/out
+          git init --quiet -b recordings
+          git config user.name "storeys-bot"
+          git config user.email "storeys-bot@users.noreply.github.com"
+          git add . && git commit --quiet -m "App recording for Reels ($TAG)"
+          git push --quiet --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" recordings
