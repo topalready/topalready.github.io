@@ -82,7 +82,22 @@ async def main():
         await pg.locator(".aerial .aplay").tap()
         await pg.wait_for_timeout(1100 * n + 1500)
         mark("play_done")
-        sp = pg.locator(".aerial .space:not([hidden])")
+        # tap "Share timelapse video": the app draws its own 9:16 timelapse. Headless Chrome has no share sheet,
+        # so the app falls back to saving the file, which we keep as share.<ext> (exactly what a friend would receive).
+        sh = pg.locator(".aerial .avid").first
+        if await sh.count():
+            bb = await sh.bounding_box()
+            await pg.wait_for_timeout(800)
+            mark("share_tap")
+            events[-1]["box"] = bb
+            async with pg.expect_download(timeout=120000) as dl:
+                await sh.tap()
+            d = await dl.value
+            ext = d.suggested_filename.rsplit(".", 1)[-1]
+            await d.save_as(str(out / f"share.{ext}"))
+            mark("share_saved")
+            await pg.wait_for_timeout(1800)
+        sp =pg.locator(".aerial .space:not([hidden])")
         if await sp.count():
             await pg.wait_for_function("(()=>{const i=document.querySelector('.aerial .space img');return i&&i.complete&&i.naturalWidth>0})()", timeout=15000)
             mark("scroll_to_space")

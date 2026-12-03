@@ -37,7 +37,7 @@ jobs:
         env:
           TAG: ${{ github.event.inputs.tag }}
         run: |
-          mkdir /tmp/out && cd "social/recordings/$TAG" && rm -rf frames frames.txt && cd - && mv "social/recordings/$TAG" /tmp/out/
+          mkdir /tmp/out && rm -rf "social/recordings/$TAG/frames" "social/recordings/$TAG/frames.txt" && mv "social/recordings/$TAG" /tmp/out/
           cd /tmp/out
           git init --quiet -b recordings
           git config user.name "storeys-bot"
