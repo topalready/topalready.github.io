@@ -1,0 +1,70 @@
+{
+ "name": "Brickland Weave",
+ "query": "brickland",
+ "frames": 2831,
+ "events": [
+  {
+   "t": 0.0,
+   "what": "start"
+  },
+  {
+   "t": 2.52,
+   "what": "tap_find_my_project"
+  },
+  {
+   "t": 3.56,
+   "what": "typing"
+  },
+  {
+   "t": 6.66,
+   "what": "tap_result"
+  },
+  {
+   "t": 7.0,
+   "what": "flying"
+  },
+  {
+   "t": 11.44,
+   "what": "sheet_open"
+  },
+  {
+   "t": 15.47,
+   "what": "scroll_to_from_above"
+  },
+  {
+   "t": 18.47,
+   "what": "press_play"
+  },
+  {
+   "t": 26.65,
+   "what": "play_done"
+  },
+  {
+   "t": 27.5,
+   "what": "share_tap",
+   "box": {
+    "x": 30,
+    "y": 583.8125,
+    "width": 330,
+    "height": 38
+   }
+  },
+  {
+   "t": 37.42,
+   "what": "share_saved"
+  },
+  {
+   "t": 39.23,
+   "what": "scroll_to_space"
+  },
+  {
+   "t": 43.65,
+   "what": "close_sheet"
+  },
+  {
+   "t": 48.16,
+   "what": "end"
+  }
+ ],
+ "first_frame_t": 0.022
+}
