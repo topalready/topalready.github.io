@@ -94,9 +94,10 @@
   },
   "Condo:Arina East Residences": {
     "launch": "2025-06",
-    "how": "public preview 31 May 2025, sales opened 7 Jun 2025 (EdgeProp 7 Jun 2025; 99.co); the earlier April dates did not go ahead",
-    "src": "https://www.edgeprop.sg/property-news/private-placement-arina-east-residences-moves-10-units-average-price-3008-psf",
-    "checked": "2026-10-17"
+    "how": "public preview 31 May 2025, sales opened 7 Jun 2025 (EdgeProp 7 Jun 2025; 99.co); expected TOP 4Q2028 (Stacked Homes 25 Sep 2026; the project's agent site gives Dec 2028), not Dec 2027 as listed",
+    "src": "https://stackedhomes.com/12-almost-completed-new-condos-with-units-still-available-in-2026-from-1869-psf/",
+    "checked": "2026-12-06",
+    "est": "2028-12"
   },
   "Condo:LyndenWoods": {
     "launch": "2025-07",
@@ -206,5 +207,38 @@
     "how": "GuocoLand previewed it from 3 Oct 2025 and sales opened 18 Oct 2025 (EdgeProp 30 Sep 2025; 99.co; EdgeProp's Oct 2025 sales report lists it among the month's launches). EdgeProp: \"expected to be completed in 2029\"; 99.co gives estimated TOP Q1 2029 (31 Dec 2030 is the legal vacant-possession date)",
     "src": "https://www.edgeprop.sg/property-news/guocolands-faber-residence-clementi-launches-1995-psf",
     "checked": "2026-11-29"
+  },
+  "Condo:Canninghill Piers": {
+    "top": "2026",
+    "how": "developer CDL's SGX operational update (11 Nov 2026): \"Post Q3 2026, the Group's JV project CanningHill Piers (696 units) has also obtained its TOP\", so TOP came between Oct and 11 Nov 2026. The exact month is not published",
+    "src": "https://links.sgx.com/FileOpen/CDL%20Operational%20Update%20for%20the%20Quarter%20Ended%2030%20Sep%202026.ashx?App=Announcement&FileID=911007",
+    "checked": "2026-12-06"
+  },
+  "Condo:Hill House": {
+    "top": "2026",
+    "how": "30 rental contracts recorded from Aug 2026 (government rental records shown on homejourney.sg; a lease can only be recorded after TOP) and 26 units listed for rent on PropertyGuru by Jun 2026. The developer has not published the TOP month",
+    "src": "https://www.homejourney.sg/projects/hill-house",
+    "checked": "2026-12-06"
+  },
+  "Condo:The Robertson Opus": {
+    "launch": "2025-07",
+    "est": "2029-06",
+    "how": "Frasers Property (2 Jul 2025): preview 5 Jul, sales booking 19 Jul 2025; TOP tentatively in the first half of 2029. Added by hand: EdgeProp lists it without a completion date",
+    "src": "https://www.frasersproperty.com/sg/press-releases/2025/07-july/launch-of-the-robertson-opus",
+    "checked": "2026-12-06"
+  },
+  "Condo:Sky Eden@Bedok": {
+    "launch": "2022-09",
+    "est": "2027-06",
+    "how": "Frasers Property (25 Aug 2022): preview from 27 Aug, sales booking from 10 Sep 2022; scheduled to achieve TOP in 1H2027 (a 2022 estimate)",
+    "src": "https://www.frasersproperty.com/press-releases/2022/august/frasers-property-to-launch-sky-eden-bedok",
+    "checked": "2026-12-06"
+  },
+  "Condo:Dunearn House": {
+    "launch": "2026-07",
+    "est": "2030-12",
+    "how": "Frasers Property (8 Jul 2026): preview 10 Jul, sales booking 25 Jul 2026; Stacked Homes (10 Jul 2026): expected TOP est. 2030 (month not published, shown as end of 2030). Added by hand: EdgeProp lists it without a completion date",
+    "src": "https://www.frasersproperty.com/sg/press-releases/2026/07-jul/dunearn-house-launch",
+    "checked": "2026-12-06"
   }
 }

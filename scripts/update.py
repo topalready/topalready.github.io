@@ -9,10 +9,32 @@ UA = "Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/124 Safari/537.36"
 DATA = os.path.join(os.path.dirname(__file__), "..", "data.json")
 MONTHS = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
+def onemap_token():
+    """OneMap has answered every search with 401 Unauthorized since about 20 Nov 2026, so new projects get no
+    map point. If a free OneMap account is set up (GitHub secrets ONEMAP_EMAIL and ONEMAP_PASSWORD), log in."""
+    email, pw = os.environ.get("ONEMAP_EMAIL"), os.environ.get("ONEMAP_PASSWORD")
+    if not (email and pw):
+        print("::warning::No OneMap login set (ONEMAP_EMAIL / ONEMAP_PASSWORD); OneMap may refuse searches")
+        return ""
+    try:
+        req = urllib.request.Request("https://www.onemap.gov.sg/api/auth/post/getToken",
+                                     json.dumps({"email": email, "password": pw}).encode(),
+                                     {"Content-Type": "application/json", "User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            return json.load(r).get("access_token", "")
+    except Exception as e:
+        print("::warning::OneMap login failed", e)
+        return ""
+
+ONEMAP_TOKEN = onemap_token()
+
 def get(url, tries=2):
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            h = {"User-Agent": UA}
+            if ONEMAP_TOKEN and "onemap.gov.sg" in url:
+                h["Authorization"] = ONEMAP_TOKEN
+            req = urllib.request.Request(url, headers=h)
             with urllib.request.urlopen(req, timeout=25) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:
@@ -87,9 +109,19 @@ def point(name, addr=""):
 bto = []
 if len(raw) >= 0.7 * len(old["bto"]):
     names = [(x["PROJECT_DISPLAY_NAME"] or x["PROJECT_NAME"].replace("-", " ")).strip() for x in raw]
+    launches = {}
     for x, name in zip(raw, names):
+        launches.setdefault(name, set()).add(x["LAUNCH_DATE"][:7])
+    seen_rows = set()
+    for x, name in zip(raw, names):
+        # BTO HQ sometimes lists the same project twice (1-2 Dec 2026: Tampines Nova, Bishan Terraces,
+        # Teban Heights). Same name + same launch = one project; only different launches get a label.
+        if (name, x["LAUNCH_DATE"][:7]) in seen_rows:
+            print("BTO: skipped a repeated BTO HQ entry for", name)
+            continue
+        seen_rows.add((name, x["LAUNCH_DATE"][:7]))
         label = name
-        if names.count(name) > 1:
+        if len(launches[name]) > 1:
             l = x["LAUNCH_DATE"][:7]
             label = f"{name} ({MONTHS[int(l[5:7])]} {l[:4]} launch)"
         prev = old_bto.get(label)
@@ -108,9 +140,17 @@ if len(raw) >= 0.7 * len(old["bto"]):
     # from the app; completion still only comes from HDB's list or a verified override.
     labels = {r[0] for r in bto}
     for r in old["bto"]:
-        if r[0] not in labels:
-            print("BTO: not on BTO HQ today, kept previous row for", r[0])
-            bto.append(r)
+        if r[0] in labels:
+            continue
+        # A "Name (Mon YYYY launch)" row whose plain Name is listed today with the same launch month
+        # is a leftover copy from a day BTO HQ repeated the project, not a separate BTO: drop it.
+        m = re.fullmatch(r"(.*) \((\w{3}) (\d{4}) launch\)", r[0])
+        if m and m.group(1) in labels and r[2] == f"{m.group(3)}-{MONTHS.index(m.group(2)):02d}":
+            print("BTO: dropped leftover repeated row", r[0])
+            continue
+        print("BTO: not on BTO HQ today, kept previous row for", r[0])
+        labels.add(r[0])
+        bto.append(r)
 else:
     print("BTO source looks broken, keeping previous data")
     bto = old["bto"]
