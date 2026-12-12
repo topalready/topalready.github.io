@@ -1,0 +1,54 @@
+{
+ "slug": "central-weave-amk",
+ "name": "Central Weave @ AMKBTO",
+ "frames": [
+  {
+   "i": 0,
+   "file": "sat_0.png",
+   "date": "Jun 2012",
+   "rel": "10 yrs before launch"
+  },
+  {
+   "i": 1,
+   "file": "sat_1.png",
+   "date": "Mar 2015",
+   "rel": "7 yrs before launch"
+  },
+  {
+   "i": 2,
+   "file": "sat_2.png",
+   "date": "Jan 2015",
+   "rel": "8 yrs before launch"
+  },
+  {
+   "i": 3,
+   "file": "sat_3.png",
+   "date": "Feb 2018",
+   "rel": "5 yrs before launch"
+  },
+  {
+   "i": 4,
+   "file": "sat_4.png",
+   "date": "Oct 2017",
+   "rel": "5 yrs before launch"
+  },
+  {
+   "i": 5,
+   "file": "sat_5.png",
+   "date": "Aug 2022",
+   "rel": "Around launch"
+  },
+  {
+   "i": 6,
+   "file": "sat_6.png",
+   "date": "Feb 2025",
+   "rel": "2.5 yrs after launch"
+  }
+ ],
+ "credit": "Imagery: Esri, Vantor, Earthstar Geographics, via World Imagery Wayback",
+ "space": {
+  "file": "space.png",
+  "date": "26 Sept 2026",
+  "ago": "3 months ago"
+ }
+}
