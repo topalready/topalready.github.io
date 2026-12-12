@@ -1,0 +1,70 @@
+{
+ "name": "Central Weave @ AMK",
+ "query": "central weave",
+ "frames": 2959,
+ "events": [
+  {
+   "t": 0.0,
+   "what": "start"
+  },
+  {
+   "t": 2.52,
+   "what": "tap_find_my_project"
+  },
+  {
+   "t": 3.53,
+   "what": "typing"
+  },
+  {
+   "t": 7.44,
+   "what": "tap_result"
+  },
+  {
+   "t": 7.71,
+   "what": "flying"
+  },
+  {
+   "t": 11.15,
+   "what": "sheet_open"
+  },
+  {
+   "t": 15.18,
+   "what": "scroll_to_from_above"
+  },
+  {
+   "t": 18.17,
+   "what": "press_play"
+  },
+  {
+   "t": 27.48,
+   "what": "play_done"
+  },
+  {
+   "t": 28.29,
+   "what": "share_tap",
+   "box": {
+    "x": 30,
+    "y": 583.484375,
+    "width": 330,
+    "height": 38
+   }
+  },
+  {
+   "t": 39.11,
+   "what": "share_saved"
+  },
+  {
+   "t": 40.92,
+   "what": "scroll_to_space"
+  },
+  {
+   "t": 45.34,
+   "what": "close_sheet"
+  },
+  {
+   "t": 49.86,
+   "what": "end"
+  }
+ ],
+ "first_frame_t": 0.026
+}
