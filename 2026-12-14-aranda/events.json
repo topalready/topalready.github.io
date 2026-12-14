@@ -1,0 +1,70 @@
+{
+ "name": "Aranda Breeze @ Yishun",
+ "query": "aranda",
+ "frames": 2895,
+ "events": [
+  {
+   "t": 0.0,
+   "what": "start"
+  },
+  {
+   "t": 2.53,
+   "what": "tap_find_my_project"
+  },
+  {
+   "t": 3.63,
+   "what": "typing"
+  },
+  {
+   "t": 6.16,
+   "what": "tap_result"
+  },
+  {
+   "t": 6.67,
+   "what": "flying"
+  },
+  {
+   "t": 10.87,
+   "what": "sheet_open"
+  },
+  {
+   "t": 14.91,
+   "what": "scroll_to_from_above"
+  },
+  {
+   "t": 17.93,
+   "what": "press_play"
+  },
+  {
+   "t": 27.29,
+   "what": "play_done"
+  },
+  {
+   "t": 28.17,
+   "what": "share_tap",
+   "box": {
+    "x": 30,
+    "y": 583.484375,
+    "width": 330,
+    "height": 38
+   }
+  },
+  {
+   "t": 38.87,
+   "what": "share_saved"
+  },
+  {
+   "t": 40.7,
+   "what": "scroll_to_space"
+  },
+  {
+   "t": 45.15,
+   "what": "close_sheet"
+  },
+  {
+   "t": 49.7,
+   "what": "end"
+  }
+ ],
+ "first_frame_t": 0.034
+}
