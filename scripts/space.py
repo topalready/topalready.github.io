@@ -20,7 +20,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "space_out")
 HALF = 400        # metres shown each side of the site
 LOOKBACK = 400    # days to search back for a clear pass
-CLOUD_MAX = 0.01  # at most this share of the crop may look like cloud (white roofs count a little)
+CLOUD_MAX = 0.006  # at most this share of the crop may look like cloud (white roofs count a little).
+                   # Was 0.01 until 20 Dec 2026, when a pass scoring 0.0066 (The Arden, 26 Sep 2026) still showed thin cloud.
 STAC = "https://earth-search.aws.element84.com/v1/search"
 SG = [103.59, 1.20, 104.05, 1.48]
 BAD = [0, 1, 3, 8, 9, 10]  # no data, saturated, cloud shadow, cloud (medium/high), cirrus
@@ -70,7 +71,9 @@ def clear(scl, rgb):
     if (rgb.max(axis=0) == 0).mean() > 0.01:      # edge of the satellite's swath
         return False
     dark = np.percentile(rgb.min(axis=0), 5)      # a clear picture always has some dark pixels (shade, trees, water)
-    return dark < 75 and rgb.mean() < 190         # otherwise it is haze or thin cloud
+    lum = rgb.mean(axis=0)
+    spread = np.percentile(lum, 95) - np.percentile(lum, 5)  # haze flattens the picture: clear crops measured 105+
+    return dark < 75 and rgb.mean() < 190 and spread >= 95  # otherwise it is haze or thin cloud (Meyer Blue, 1 Sep 2026: 82)
 
 
 def main():
