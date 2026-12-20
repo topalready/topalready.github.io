@@ -20,8 +20,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "space_out")
 HALF = 400        # metres shown each side of the site
 LOOKBACK = 400    # days to search back for a clear pass
-CLOUD_MAX = 0.006  # at most this share of the crop may look like cloud (white roofs count a little).
-                   # Was 0.01 until 20 Dec 2026, when a pass scoring 0.0066 (The Arden, 26 Sep 2026) still showed thin cloud.
+CLOUD_MAX = 0.01  # at most this share of the crop may look like cloud (white roofs count a little).
+                  # Tried 0.006 on 20 Dec 2026: 34 sites fell back to older passes (median age 50 -> 80 days)
+                  # and several of those older passes were cloudier, so cloudy one-offs go in space_skip.json instead.
 STAC = "https://earth-search.aws.element84.com/v1/search"
 SG = [103.59, 1.20, 104.05, 1.48]
 BAD = [0, 1, 3, 8, 9, 10]  # no data, saturated, cloud shadow, cloud (medium/high), cirrus
