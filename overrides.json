@@ -87,10 +87,9 @@
   },
   "Condo:The Sen": {
     "launch": "2025-11",
-    "est": "2030-08",
-    "how": "launched 15 Nov 2025; expected TOP Aug 2030",
-    "src": "https://www.jjproperty.com.sg/launched/the-sen/",
-    "checked": "2026-10-17"
+    "how": "launched 15 Nov 2025 (booking; preview 31 Oct 2025, EdgeProp 28 Oct 2025). Expected TOP Q3 2029 (EdgeProp) / Q2 2029 (99.co); the Aug 2030 date we showed before was the legal vacant possession date",
+    "src": "https://www.edgeprop.sg/new-launches/the-sen",
+    "checked": "2026-12-20"
   },
   "Condo:Arina East Residences": {
     "launch": "2025-06",
@@ -258,8 +257,14 @@
   "Condo:The Arden": {
     "launch": "2023-08",
     "est": "2027-09",
-    "how": "launched by Qingjian Realty on 12 Aug 2023 (Home & Decor, 13 Mar 2025); TOP expected in 2027 (Home & Decor; Stacked Homes 10 Jan 2024: Est. 2027). Home & Decor's table gives 30 Sep 2027, shown here as Sep 2027. Added by hand",
-    "src": "https://www.homeanddecor.com.sg/property/condominium/the-arden",
-    "checked": "2026-12-13"
+    "how": "43 URA rental contracts with leases starting from Sep 2025 (Stacked Homes directory, which lists it as completed 2025); EdgeProp reported in Nov 2022 that its completion date had been pushed to Nov 2025. Launched by Qingjian Realty on 12 Aug 2023. The Sep 2027 date we showed before was the legal completion date, not the real TOP. TOP month not published. Map point from streetdirectory (2 Phoenix Road)",
+    "src": "https://directory.stackedhomes.com/condo/the-arden/",
+    "checked": "2026-12-20",
+    "top": "2025"
+  },
+  "Condo:The Shorefront": {
+    "how": "launched 30 Sep 2023 (99.co); expected TOP end of 2026 (Stacked Homes, 25 Sep 2026; 99.co and EdgeProp give TOP 2026). Added by hand: missing from EdgeProp's new-launch lists. No map point yet (OneMap needs a login)",
+    "src": "https://stackedhomes.com/12-almost-completed-new-condos-with-units-still-available-in-2026-from-1869-psf/",
+    "checked": "2026-12-20"
   }
 }

@@ -77,6 +77,7 @@ async def main():
         b = await p.chromium.launch()
         cx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=3, is_mobile=True, has_touch=True,
                                  locale="en-SG", timezone_id="Asia/Singapore")
+        await cx.route("**/rest/v1/events*", lambda r: r.abort())  # screenshots must not count as visits/opens in the stats
         for s in slugs:
             try:
                 await shoot(cx, s, ROOT / "social" / "screens" / tag / s)
