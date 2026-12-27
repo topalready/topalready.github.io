@@ -279,5 +279,11 @@
     "how": "developer CDL's construction page, updated 1 Dec 2026 (\"Obtained in August 2026\")",
     "src": "https://www.cdlhomes.com.sg/construction/",
     "checked": "2026-12-27"
+  },
+  "Condo:Lentor Central Residences": {
+    "est": "2027-12",
+    "how": "GuocoLand (30% developer) Annual Report 2026: \"targeted for completion in the second half of 2027\" (we use the last month)",
+    "src": "https://links.sgx.com/1.0.0/corporate-announcements/QY5S9KB3RJE3PLSA/904776_GuocoLand-Annual%20Report%202026.pdf",
+    "checked": "2026-12-28"
   }
 }
