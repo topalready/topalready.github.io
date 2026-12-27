@@ -98,7 +98,15 @@ input:focus-visible,button:focus-visible,a:focus-visible,label:focus-within{outl
 .avid{display:block;width:100%;margin:10px 0 0}
 .acredit{font-size:.72rem;color:var(--muted);margin:6px 0 0}.acredit a{color:inherit}
 .space{margin:14px 0 4px}.space h4{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.05rem;margin:0 0 2px}.space .aview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:auto}
-@media (prefers-reduced-motion:reduce){.aframe{transition:none}}
+.yrgap{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:rgba(30,24,20,.62);color:#fff;font-weight:600;font-size:.95rem;opacity:0;transition:opacity .2s ease;pointer-events:none}
+.yrgap small{display:block;font-weight:500;font-size:.8rem;opacity:.85;margin-top:4px}
+.aview.isgap .yrgap{opacity:1}.aview.isgap .apin{display:none}
+.yrmonths{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;flex:1;min-width:0}
+.yrmonths button{font:inherit;font-size:.68rem;font-weight:600;color:var(--muted);background:none;border:0;padding:8px 0 4px;min-height:44px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px}
+.yrmonths i{width:100%;height:10px;border-radius:5px;background:var(--grass);box-sizing:border-box}
+.yrmonths .none i{background:none;border:1.5px dashed color-mix(in srgb,var(--muted) 60%,transparent)}
+.yrmonths [aria-pressed="true"]{color:var(--ink)}.yrmonths [aria-pressed="true"] i{outline:2.5px solid var(--crane);outline-offset:1.5px}
+@media (prefers-reduced-motion:reduce){.aframe,.yrgap{transition:none}}
 .album{margin:6px 0 4px}
 .month{margin:0 0 6px}
 .month h4{margin:10px 0 0;font-size:.85rem;font-weight:700;color:var(--ink);display:flex;align-items:baseline;gap:8px}
@@ -506,7 +514,7 @@ html[data-ph=night] .bldg.seen .lbl{background:#6B5A2A}
   <h2 class="sect">Worth a look</h2>
   <section id="explore" aria-label="Project shelves"></section>
   <div id="tipslot"></div>
-  <p class="src">BTO dates and announced delays: BTO HQ TOP tracker. BTO blocks and postal codes: OneMap. Condo launch and expected TOP: EdgeProp developer listings. Map: OpenFreeMap, OpenMapTiles and OpenStreetMap contributors. Latest from space: contains modified Copernicus Sentinel data (Sentinel-2, European Space Agency). Site photos: uploaded by people within 800 m of the site. Data refreshed automatically every day, last at <span id="upd">…</span>. <a href="privacy.html">Privacy, terms and how the numbers work</a>. Spotted a wrong date or missing project? <a href="mailto:topalready.sg@gmail.com">topalready.sg@gmail.com</a></p>
+  <p class="src">BTO dates and announced delays: BTO HQ TOP tracker. BTO blocks and postal codes: OneMap. Condo launch and expected TOP: EdgeProp developer listings. Map: OpenFreeMap, OpenMapTiles and OpenStreetMap contributors. Pictures from space: contain modified Copernicus Sentinel data (Sentinel-2, European Space Agency). Site photos: uploaded by people within 800 m of the site. Data refreshed automatically every day, last at <span id="upd">…</span>. <a href="privacy.html">Privacy, terms and how the numbers work</a>. Spotted a wrong date or missing project? <a href="mailto:topalready.sg@gmail.com">topalready.sg@gmail.com</a></p>
 </div></section>
 
 <nav id="tabs" role="tablist" aria-label="Sections">
@@ -989,17 +997,64 @@ $("#cheer").addEventListener("click",e=>{if(e.target.id==="cheer")$("#cheer").hi
 let AERIAL=null,APLAY=null;
 const WB="https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/";
 const WBAPP=ll=>`https://livingatlas.arcgis.com/wayback/#mapCenter=${ll[1].toFixed(5)}%2C${ll[0].toFixed(5)}%2C17&mode=explore`;
-let SPACE=null;
-/* "Latest from space": newest clear Sentinel-2 picture of the site (10 m per pixel, refreshed twice a week by scripts/space.py) */
+let SPACE=null,YEAR=null,YPLAY=null;
+const stopYear=()=>{if(YPLAY){clearTimeout(YPLAY);YPLAY=null}};
+/* One slot per calendar month, with that month's picture or null when no clear one exists. `latest` ({d,src}) is the
+   "Latest from space" picture; it takes its own month's slot unless that slot already has a newer one. */
+function yearSlots(months,dates,latest,src){
+  const by={};for(const d of dates||[])by[d.slice(0,7)]={d,src:src(d)};
+  if(latest){const m=latest.d.slice(0,7);if(!by[m]||latest.d>=by[m].d)by[m]=latest}
+  return (months||[]).map(m=>({m,pic:by[m]||null}));
+}
+/* "From space": Sentinel-2 pictures of the site (10 m per pixel, refreshed twice a week). scripts/space.py saves the newest
+   clear one, scripts/space_year.py the clearest of each of the last 12 months. */
 async function loadSpace(p){
+  stopYear();
   if(!p.ll)return;
-  if(!SPACE){try{const r=await fetch("space/index.json",{cache:"no-cache"});SPACE=r.ok?await r.json():{sites:{}}}catch(e){SPACE={sites:{}}}}
+  const get=async f=>{try{const r=await fetch(f,{cache:"no-cache"});return r.ok?await r.json():{sites:{}}}catch(e){return{sites:{}}}};
+  if(!SPACE||!YEAR)[SPACE,YEAR]=await Promise.all([get("space/index.json"),get("space/year.json")]);
   const box=[...document.querySelectorAll(".aerial")].find(b=>b.dataset.aerial===p.key),el=box&&box.querySelector(".space");if(!el)return;
-  const s=(SPACE.sites||{})[p.ll[0].toFixed(4)+","+p.ll[1].toFixed(4)];if(!s)return;
-  const d=new Date(s.d+"T12:00:00+08:00"),days=Math.max(0,Math.round((Date.now()-d)/864e5));
-  const when=d.toLocaleDateString("en-SG",{day:"numeric",month:"short",year:"numeric"});
-  el.innerHTML=`<h4>Latest from space</h4><p class="note">The newest clear picture of this spot. It is blurrier than the photos above (each dot is about 10 m), but much more recent: good for seeing land being cleared and blocks going up, not details.</p><div class="aview" role="img" aria-label="Satellite picture of the site taken ${esc(when)}"><img alt="" loading="lazy" src="space/${esc(s.f)}?${esc(s.d)}"><span class="apin" aria-hidden="true"></span><div class="acap"><b>${esc(when)}</b><span>${days<1?"Today":days===1?"Yesterday":days<60?days+" days ago":Math.round(days/30.44)+" months ago"}</span></div></div><p class="acredit">Contains modified Copernicus Sentinel data ${d.getFullYear()} (Sentinel-2, European Space Agency). A new picture appears when the satellite gets a cloud-free view, so some sites wait longer.</p>`;
-  el.hidden=false;
+  const k=p.ll[0].toFixed(4)+","+p.ll[1].toFixed(4),s=(SPACE.sites||{})[k];
+  const slots=yearSlots(YEAR.months,(YEAR.sites||{})[k],s&&{d:s.d,src:`space/${s.f}?${s.d}`},d=>`space/year/${k.replace(",","_")}/${d}.jpg`);
+  const pics=slots.filter(x=>x.pic);
+  const date=d=>new Date(d+"T12:00:00+08:00"),when=d=>date(d).toLocaleDateString("en-SG",{day:"numeric",month:"short",year:"numeric"});
+  const mon=(m,o)=>date(m+"-15").toLocaleDateString("en-SG",o);
+  const old=d=>{const n=Math.max(0,Math.round((Date.now()-date(d))/864e5));return n<1?"Today":n===1?"Yesterday":n<60?n+" days ago":Math.round(n/30.44)+" months ago"};
+  const credit=(a,b)=>`Contains modified Copernicus Sentinel data ${a===b?a:a+"–"+b} (Sentinel-2, European Space Agency).`;
+  if(pics.length<2){
+    const one=pics[0]?pics[0].pic:s&&{d:s.d,src:`space/${s.f}?${s.d}`};if(!one)return;
+    el.innerHTML=`<h4>Latest from space</h4><p class="note">The newest clear picture of this spot. It is blurrier than the photos above (each dot is about 10 m), but much more recent: good for seeing land being cleared and blocks going up, not details.</p><div class="aview" role="img" aria-label="Satellite picture of the site taken ${esc(when(one.d))}"><img alt="" loading="lazy" src="${esc(one.src)}"><span class="apin" aria-hidden="true"></span><div class="acap"><b>${esc(when(one.d))}</b><span>${old(one.d)}</span></div></div><p class="acredit">${credit(one.d.slice(0,4),one.d.slice(0,4))} A new picture appears when the satellite gets a cloud-free view, so some sites wait longer.</p>`;
+    el.hidden=false;return;
+  }
+  const none=slots.length-pics.length,last=slots.lastIndexOf(pics[pics.length-1]),first=slots.indexOf(pics[0]);
+  el.innerHTML=`<h4>The last 12 months from space</h4><p class="note">Blurrier than the photos above (each dot is about 10 m), but much more recent: good for seeing land being cleared and blocks going up, not details. ${none?`Clouds often block the view: ${none} of these ${slots.length} months ${none===1?"has":"have"} no clear picture yet, shown as dashed gaps.`:"Every month has a clear picture."}</p>
+   <div class="aview" role="img"><img alt=""><div class="yrgap" aria-hidden="true"><div><span></span><small></small></div></div><span class="apin" aria-hidden="true"></span><div class="acap"><b></b><span></span></div></div>
+   <div class="actl"><button type="button" class="aplay"></button><div class="yrmonths" role="group" aria-label="Pick a month">${slots.map((x,i)=>`<button type="button" data-m="${i}" class="${x.pic?"":"none"}" aria-label="${esc(mon(x.m,{month:"long",year:"numeric"}))}${x.pic?"":", no clear picture"}"><i></i><span aria-hidden="true">${esc(mon(x.m,{month:"narrow"}))}</span></button>`).join("")}</div></div>
+   <p class="acredit">${credit(pics[0].pic.d.slice(0,4),pics[pics.length-1].pic.d.slice(0,4))} Real pictures only, one per month at most; colours shift a little with haze and sunlight.</p>`;
+  const view=el.querySelector(".aview"),img=view.querySelector("img"),btn=el.querySelector(".aplay"),[gapT,gapS]=el.querySelectorAll(".yrgap span,.yrgap small");let cur=last;
+  const show=i=>{
+    cur=i;let j=i;while(j>0&&!slots[j].pic)j--;if(!slots[j].pic)j=first;
+    const f=slots[j].pic,gap=!slots[i].pic,name=mon(slots[i].m,{month:"short",year:"numeric"});
+    if(img.getAttribute("src")!==f.src)img.src=f.src;
+    view.classList.toggle("isgap",gap);
+    if(gap){gapT.textContent="☁️ No clear picture in "+name;gapS.textContent=`Behind this: ${when(f.d)}`}
+    view.querySelector(".acap b").textContent=gap?name:when(f.d);view.querySelector(".acap span").textContent=gap?"No clear picture":i===last?"Latest · "+old(f.d):old(f.d);
+    view.setAttribute("aria-label",gap?`No clear satellite picture in ${name}`:`Satellite picture of the site taken ${when(f.d)}`);
+    el.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m===i));
+  };
+  const idle=()=>{stopYear();btn.textContent="▶";btn.setAttribute("aria-label","Play the last 12 months")};
+  btn.addEventListener("click",async()=>{
+    if(YPLAY)return idle();
+    btn.textContent="❚❚";btn.setAttribute("aria-label","Pause");
+    const mine=YPLAY=setTimeout(()=>{},1e6); // marks "playing" while the pictures load
+    await Promise.all(pics.map(x=>new Promise(ok=>{const im=new Image();im.onload=im.onerror=ok;im.src=x.pic.src})));
+    if(YPLAY!==mine||!el.isConnected)return;
+    let i=cur>=last?first:cur;
+    const step=()=>{show(i);if(i>=last)return idle();YPLAY=setTimeout(step,slots[i].pic?1000:350);i++};
+    clearTimeout(mine);step();
+  });
+  el.querySelector(".yrmonths").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b){idle();show(+b.dataset.m)}});
+  idle();show(last);el.hidden=false;
 }
 async function loadAerial(p,photosReady){
   if(!p.ll)return;
@@ -1406,6 +1461,7 @@ function openSheet(i){
 }
 function closeSheet(fromBack){
   if(APLAY){clearInterval(APLAY);APLAY=null}
+  stopYear();
   if($("#sheet").hidden&&!SHEETHIST)return;
   $("#sheet").hidden=true;$("#sheetbody").innerHTML="";SHEETKEY=null;
   if(SHEETHIST){SHEETHIST=false;if(fromBack!==true){IGNOREPOP=true;try{history.back()}catch(e){IGNOREPOP=false}}}

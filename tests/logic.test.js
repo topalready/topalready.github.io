@@ -11,9 +11,10 @@ const code = [
   grab(/const PCT_WORDS=[^\n]*/), grab(/const pctShort=[^\n]*/), grab(/const dateLabel=[^\n]*/), grab(/const srcName=[^\n]*/),
   grab(/function verdict\(p,k\)\{[\s\S]*?\n\}/),
   grab(/function metres\(a,b\)[^\n]*/), grab(/function busiest\(\)\{[\s\S]*?return best\}/),
+  grab(/function yearSlots\([\s\S]*?\n\}/),
 ].join("\n");
-const ctx = { P: [] }; vm.createContext(ctx); vm.runInContext(code + "\nthis.api={stats,verdict,stageFor,PCT_WORDS,pctShort,busiest};", ctx);
-const { stats, verdict, stageFor, PCT_WORDS, pctShort, busiest } = ctx.api;
+const ctx = { P: [] }; vm.createContext(ctx); vm.runInContext(code + "\nthis.api={stats,verdict,stageFor,PCT_WORDS,pctShort,busiest,yearSlots};", ctx);
+const { stats, verdict, stageFor, PCT_WORDS, pctShort, busiest, yearSlots } = ctx.api;
 
 const ymOff = m => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + m); return d.toISOString().slice(0, 7); };
 const bto = (launch, ecd, delayed = "") => ({ kind: "BTO", name: "Test", launch, ecd, delayed, remark: delayed ? "Covid19: May delay up to 6 months(s) 2027-01-01" : "" });
@@ -75,5 +76,15 @@ t("only a verified override marks a project complete", () => {
   const vy = verdict(y, stats(y));
   assert.match(vy.t, /Early completion/);
   assert.match(vy.d, /TOP reported in 2026\. That is about 2 years ahead of the Dec 2028 date/);
+});
+t("the 12-month view leaves cloudy months empty and never relabels a picture", () => {
+  const months = ["2026-01", "2026-02", "2026-03", "2026-04"], src = d => d + ".jpg";
+  const got = (dates, latest) => Array.from(yearSlots(months, dates, latest, src), x => x.pic && x.pic.d);
+  assert.deepStrictEqual(got(["2026-01-09", "2026-03-20"], null), ["2026-01-09", null, "2026-03-20", null]);
+  for (const x of yearSlots(months, ["2026-01-09", "2026-03-20"], null, src)) if (x.pic) assert.ok(x.pic.d.startsWith(x.m));
+  assert.deepStrictEqual(got(["2026-03-20"], { d: "2026-03-30", src: "l" }), [null, null, "2026-03-30", null]);  // newest wins its month
+  assert.deepStrictEqual(got(["2026-03-20"], { d: "2026-03-05", src: "l" }), [null, null, "2026-03-20", null]);
+  assert.deepStrictEqual(got(["2026-03-20"], { d: "2025-09-05", src: "l" }), [null, null, "2026-03-20", null]);  // older than the window
+  assert.strictEqual(yearSlots(undefined, undefined, null, src).length, 0);
 });
 console.log(`\n${n} checks passed`);

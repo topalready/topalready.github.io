@@ -22,6 +22,20 @@ jobs:
           GDAL_DISABLE_READDIR_ON_OPEN: "EMPTY_DIR"
           GDAL_HTTP_MAX_RETRY: "3"
         run: python scripts/space.py /tmp/space
+      - name: Find the clearest picture of every site for each of the last 12 months
+        # If this step fails, the newest pictures above are still published and the site shows just those.
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          AWS_NO_SIGN_REQUEST: "YES"
+          GDAL_DISABLE_READDIR_ON_OPEN: "EMPTY_DIR"
+          GDAL_HTTP_MAX_RETRY: "3"
+        run: python scripts/space_year.py /tmp/space
+      - name: Keep the previous 12-month pictures if this run could not make new ones
+        run: |
+          [ -f /tmp/space/year.json ] && exit 0
+          rm -rf /tmp/space/year
+          git fetch --quiet --depth 1 origin space && git archive FETCH_HEAD year year.json | tar -x -C /tmp/space || echo "no earlier 12-month pictures"
       - name: Save to the "space" branch
         # Kept off main so the pictures don't pile up in the history; update.yml copies them into the site.
         run: |
