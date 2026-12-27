@@ -3,7 +3,7 @@
 Runs in GitHub Actions (.github/workflows/record.yml). The flow:
   open the site (night lighting, the app's own setting) -> tap "Find my project" -> type the
   search -> tap the result (map flies there, sheet opens) -> scroll to "From above" ->
-  press play on the satellite timelapse -> scroll to "Latest from space" -> close the sheet.
+  press play on the satellite timelapse -> close the sheet.
 Frames come from Chrome's screencast at full phone resolution; events.json records when
 each step happened so the edit can cut on them. Analytics calls are blocked so the
 recording doesn't count as a visitor.
@@ -97,12 +97,6 @@ async def main():
             await d.save_as(str(out / f"share.{ext}"))
             mark("share_saved")
             await pg.wait_for_timeout(1800)
-        sp =pg.locator(".aerial .space:not([hidden])")
-        if await sp.count():
-            await pg.wait_for_function("(()=>{const i=document.querySelector('.aerial .space img');return i&&i.complete&&i.naturalWidth>0})()", timeout=15000)
-            mark("scroll_to_space")
-            await pg.evaluate("document.querySelector('.aerial .space').scrollIntoView({behavior:'smooth',block:'center'})")
-            await pg.wait_for_timeout(4000)
         mark("close_sheet")
         await pg.keyboard.press("Escape")
         await pg.wait_for_timeout(4500)
