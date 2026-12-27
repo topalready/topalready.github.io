@@ -56,17 +56,17 @@
     "checked": "2026-10-17"
   },
   "Condo:The Orie": {
-    "est": "2029-12",
-    "how": "expected TOP in 2029",
-    "src": "https://stackedhomes.com/the-orie-review/",
-    "checked": "2026-10-17"
+    "est": "2027-09",
+    "how": "developer CDL's construction page, updated 1 Dec 2026: TOP indicated for \"June - September 2027\" (we use the later month)",
+    "src": "https://www.cdlhomes.com.sg/construction/",
+    "checked": "2026-12-27"
   },
   "Condo:Newport Residences": {
     "launch": "2026-01",
-    "est": "2030-03",
-    "how": "launched 31 Jan 2026 (CDL); expected TOP Q1 2030",
-    "src": "https://www.cdl.com.sg/newsroom/strong-debut-for-newport-residences-first-city-centre-launch-of-2026-sells-57-of-units-on-launch-weekend",
-    "checked": "2026-10-17"
+    "est": "2027-12",
+    "how": "launched 31 Jan 2026 (CDL newsroom); developer CDL's construction page, updated 1 Dec 2026: TOP expected Q4 2027 (we use the last month)",
+    "src": "https://www.cdlhomes.com.sg/construction/",
+    "checked": "2026-12-27"
   },
   "Condo:The Collective at One Sophia": {
     "est": "2029-12",
@@ -191,10 +191,10 @@
     "checked": "2026-11-29"
   },
   "Condo:The Myst": {
-    "top": "2026",
-    "how": "several dated listings: \"Just TOP\", \"keys on hand\" (PropertyGuru rental, listed 28 Sep 2026), \"TOP obtained\" (SRX, Sep 2026; PropertyGuru sale, listed 13 Nov 2026). The listings' 'TOP Feb 2029' field is the legal latest date. The developer has not published the TOP month",
-    "src": "https://www.propertyguru.com.sg/listing/for-sale-the-myst-500322232",
-    "checked": "2026-11-29"
+    "top": "2026-09",
+    "how": "developer CDL's construction page, updated 1 Dec 2026 (\"Obtained in September 2026\")",
+    "src": "https://www.cdlhomes.com.sg/construction/",
+    "checked": "2026-12-27"
   },
   "Condo:Lentor Gardens Residences": {
     "est": "2030-12",
@@ -209,10 +209,10 @@
     "checked": "2026-12-13"
   },
   "Condo:Canninghill Piers": {
-    "top": "2026",
-    "how": "developer CDL's SGX operational update (11 Nov 2026): \"Post Q3 2026, the Group's JV project CanningHill Piers (696 units) has also obtained its TOP\", so TOP came between Oct and 11 Nov 2026. The exact month is not published",
-    "src": "https://links.sgx.com/FileOpen/CDL%20Operational%20Update%20for%20the%20Quarter%20Ended%2030%20Sep%202026.ashx?App=Announcement&FileID=911007",
-    "checked": "2026-12-06"
+    "top": "2026-10",
+    "how": "developer CDL's construction page, updated 1 Dec 2026 (\"Obtained in October 2026\")",
+    "src": "https://www.cdlhomes.com.sg/construction/",
+    "checked": "2026-12-27"
   },
   "Condo:Hill House": {
     "top": "2026",
@@ -272,6 +272,12 @@
     "est": "2030-06",
     "how": "developer's targeted TOP is Q2 2030 (teeco.sg; propertynet.sg citing the developer factsheet of 21 Dec 2026). The Dec 2033 date shown before is the legal latest vacant possession date. Map point is approximate (two developer-agent map pins)",
     "src": "https://propertynet.sg/new-launch-condos/chencharu-central-residences/",
+    "checked": "2026-12-27"
+  },
+  "Condo:Norwood Grand": {
+    "top": "2026-08",
+    "how": "developer CDL's construction page, updated 1 Dec 2026 (\"Obtained in August 2026\")",
+    "src": "https://www.cdlhomes.com.sg/construction/",
     "checked": "2026-12-27"
   }
 }
