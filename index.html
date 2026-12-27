@@ -540,7 +540,16 @@ html[data-ph=night] .bldg.seen .lbl{background:#6B5A2A}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
 <script>
 const SB="https://dykbqyaftkeiroyfzoqb.supabase.co", SBK="sb_publishable_6zJTBBa74WI7IueK3xdaUg_cvfxMSp2";
-const RADIUS=800, MAXAGE_DAYS=14;
+const RADIUS=800, RECENT_DAYS=14;
+/* Older photos are welcome if the file itself says when and where it was taken. Being at the site now only vouches for a new photo.
+   Returns why a photo can't be added, or "". */
+function photoProblem(ex,launch,now=Date.now()){
+  if(ex.date&&ex.date-now>36e5)return `This photo's saved date (${fmtDay(ex.date)}) is in the future, so we can't tell when it was taken.`;
+  if(ex.date&&launch&&ex.date<launch)return `This photo is from ${fmtDay(ex.date)}, before this project launched in ${fmtYM(launch)}.`;
+  if(ex.gps&&!ex.date)return "This photo doesn't have its date saved, so we can't show when it was taken. Try the original from your camera roll. Photos sent through chat apps often lose their date and location.";
+  if(ex.date&&!ex.gps&&now-ex.date>RECENT_DAYS*864e5)return `This photo is from ${fmtDay(ex.date)} but has no location saved, so we can't confirm which site it shows. Try the original from your camera roll. Photos sent through chat apps often lose their date and location.`;
+  return "";
+}
 const $=s=>document.querySelector(s);
 const ym=s=>{if(!s)return null;const a=s.split("-").map(Number);return new Date(a[0],a[1]-1,1)};
 const months=(a,b)=>(b-a)/(864e5*30.44);
@@ -579,10 +588,10 @@ let SNAPFILE=null;
 async function matchPhoto(file){
   const box=$("#snapmatch");box.innerHTML=`<p class="note">Reading where this photo was taken…</p>`;
   const ex=readExif(await file.slice(0,262144).arrayBuffer());
-  if(ex.date&&Date.now()-ex.date>MAXAGE_DAYS*864e5){box.innerHTML=`<p class="status err">This photo is from ${fmtDay(ex.date)}. Only photos from the last ${MAXAGE_DAYS} days can be added, so everyone sees how the site looks now.</p>`;return}
   if(!ex.gps){box.innerHTML=`<p class="status err">This photo doesn't have its location saved, so we can't tell which site it is. If you're at the site now, pick it below and add the photo there. Otherwise, take a new one with location turned on for your camera.</p>`;return}
   const best=P.filter(p=>p.ll).map(p=>({p,d:metres(ex.gps,p.ll)})).sort((a,b)=>a.d-b.d)[0];
   if(!best||best.d>RADIUS){box.innerHTML=`<p class="status err">This photo was taken ${best?distTxt(best.d)+" from "+esc(best.p.name)+", the nearest site we track":"far from any site we track"}. Photos need to be within ${RADIUS} m of a site.</p>`;return}
+  const bad=photoProblem(ex,ym(best.p.launch));if(bad){box.innerHTML=`<p class="status err">${esc(bad)}</p>`;return}
   SNAPFILE=file;
   box.innerHTML=`<div class="verdict ahead" style="margin:10px 0 0"><b>Looks like ${esc(best.p.name)}</b>Taken ${distTxt(best.d)} from the site${ex.date?", on "+esc(fmtDay(ex.date)):""}.<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="add" data-snapadd="${best.p.i}">Add it there</button><button type="button" class="ghost" data-snapno>Not this one</button></div></div>`;
 }
@@ -597,7 +606,7 @@ function snapList(list,note){
 }
 $("#snapbtn").addEventListener("click",()=>{
   SHEETKEY=null;
-  $("#sheetbody").innerHTML=`<div class="site" style="padding:6px 16px 18px"><h2 style="margin:4px 0 2px">Snap a site</h2><p class="note" style="margin:0 0 14px">Choose a photo you took at a BTO or condo site and we'll work out which project it is from the location saved in the photo. It must be from the last ${MAXAGE_DAYS} days and taken within ${RADIUS} m of the site. Once added, it appears for everyone straight away.</p>
+  $("#sheetbody").innerHTML=`<div class="site" style="padding:6px 16px 18px"><h2 style="margin:4px 0 2px">Snap a site</h2><p class="note" style="margin:0 0 14px">Choose a photo you took at a BTO or condo site and we'll work out which project it is from the location saved in the photo. Older photos are welcome, as long as the photo has its date and location saved. It must be taken within ${RADIUS} m of the site. Once added, it appears for everyone straight away.</p>
     <label class="add" style="display:inline-flex;gap:8px;align-items:center;margin:0 0 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>Choose a photo<input type="file" accept="image/*" id="snapfile" style="position:absolute;width:1px;height:1px;opacity:0"></label>
     <div id="snapmatch" role="status"></div>
     <h3 style="font-size:1.05rem;margin:18px 0 6px">Or pick the project</h3>
@@ -848,11 +857,11 @@ function card(p){
     ${sourcesHTML(p)}
     <div class="photos">
       <h3>Progress album</h3>
-      <p class="note">Photos from people passing the site, grouped by month. Each was taken within 800 m of the site and added within 14 days. Not verified by ${p.kind==="BTO"?"HDB":"the developer"}.</p>
+      <p class="note">Photos from people passing the site, grouped by month. Each was taken within 800 m of the site and shows the date it was taken. Not verified by ${p.kind==="BTO"?"HDB":"the developer"}.</p>
       <div class="tvn"></div>
       <div class="album" aria-label="Progress album, newest month first"></div>
       ${p.ll?`<label class="add">Add a site photo<input type="file" accept="image/*" data-up="${esc(p.key)}"></label>
-      <p class="note howto">You need to be within 800 m of the site, using a photo from the last 14 days. We read the location saved in the photo, or ask for yours if there isn't one. Your exact location isn't stored. Photos appear for everyone straight away and can be reported. Shoot the building, not faces or homes. <a href="privacy.html">Photo rules</a></p>`:`<p class="note">Photo uploads open once this site is on the map.</p>`}
+      <p class="note howto">Add new photos or older ones from your camera roll, taken within 800 m of the site. Older photos need their date and location saved in the file. For a photo you've just taken, we can use your current location instead. Your exact location isn't stored. Photos appear for everyone straight away and can be reported. Shoot the building, not faces or homes. <a href="privacy.html">Photo rules</a></p>`:`<p class="note">Photo uploads open once this site is on the map.</p>`}
       <p class="status" role="status"></p>
     </div>
     <div class="row">
@@ -884,7 +893,7 @@ const dayTxt=d=>new Date(d+"T12:00:00+08:00").toLocaleDateString("en-SG",{day:"n
 function updatesFor(p){
   const top=p.kind==="BTO"?"Completion":"TOP";
   const l=(UPD[p.kind+":"+p.name]||[]).map(([d,k,a,b])=>({d,t:k==="top"?`${top} confirmed: ${a.length===4?a:fmtYM(ym(a))}`:k==="blocks"?(a?`HDB's list went from ${a[0]} to ${b[0]} of ${b[1]} blocks`:`HDB's list shows ${b[0]} of ${b[1]} blocks completed`):`Estimate moved from ${fmtYM(ym(a))} to ${fmtYM(ym(b))}`}));
-  const ph=STATUS[p.key];if(ph&&ph.last)l.push({d:new Date(+ph.last+288e5).toISOString().slice(0,10),t:"New site photo"});
+  const ph=STATUS[p.key];if(ph&&ph.last)l.push({d:new Date(+ph.last+288e5).toISOString().slice(0,10),t:"Latest site photo"});
   return l.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
 }
 function updatesHTML(p){const l=updatesFor(p);return l.length?`<h3>Latest updates</h3><ul>${l.slice(0,4).map(u=>`<li><b>${esc(u.t)}</b><span>${dayTxt(u.d)}</span></li>`).join("")}</ul>`:""}
@@ -957,7 +966,7 @@ function showPhotos(key,idx){
 }
 function added(p,taken,wasNew){
   const name=p.name.replace(/\s*\(.*?\)/,""),list=cache[p.key]||[],tn=thenNow(list);
-  $("#cheerp").textContent=`Your photo is now on the ${monthName(new Date(taken))} page of ${name}'s progress album. `+(wasNew?"It's the very first photo of this site. ":"")+(tn?`You can compare it with a photo from ${gapTxt(tn.days).replace(" apart","")} earlier.`:"Come back in a month or two and you'll see the difference.");
+  $("#cheerp").textContent=`Your photo is now on the ${monthName(new Date(taken))} page of ${name}'s progress album. `+(wasNew?"It's the very first photo of this site. ":"")+(tn?`The album now has photos ${gapTxt(tn.days)}.`:"Come back in a month or two and you'll see the difference.");
   const cf=$("#cheer .confetti");cf.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${Math.random()*100}%;background:${["#FFB8A3","#FFD36E","#9FD0EE","#B9E6C6","#F59BB0","#C9B8F5"][i%6]};animation-delay:${(Math.random()*.4).toFixed(2)}s;animation-duration:${(1.4+Math.random()*1.2).toFixed(2)}s;transform:rotate(${Math.random()*360}deg)"></i>`).join("");
   $("#cheer").hidden=false;$("#cheerok").focus();
 }
@@ -1159,17 +1168,17 @@ async function uploadFile(key,file){
   try{
     say("Checking where the photo was taken…");
     const ex=readExif(await file.slice(0,262144).arrayBuffer());
-    if(ex.date&&Date.now()-ex.date>MAXAGE_DAYS*864e5)return say(`This photo is from ${fmtDay(ex.date)}. Only photos from the last ${MAXAGE_DAYS} days can be added, so the timeline stays current.`,"err");
+    const bad=photoProblem(ex,ym(p.launch));if(bad)return say(bad,"err");
     let spot=ex.gps;
     if(!spot){
-      say("This photo has no location saved. To add it, confirm you're at the site now.");
+      say("This photo has no location saved. If you've just taken it here, confirm you're at the site now.");
       const ok=await new Promise(res=>{const b=document.createElement("button");b.type="button";b.className="ghost";b.textContent="Use my current location";b.style.marginTop="8px";const n=document.createElement("button");n.type="button";n.className="linkbtn";n.textContent="Cancel";n.style.marginLeft="10px";st.append(document.createElement("br"),b,n);b.onclick=()=>res(true);n.onclick=()=>res(false)});
       if(!ok)return say("No problem. Photos taken with your camera's location on can be added anytime.");
       say("Checking your location…");
       try{spot=await here()}catch(e){return say("We couldn't get your location, so we can't confirm you're at the site. "+geoMsg(e)+" Or take a new photo with your camera's location on.","err")}
     }
     const d=metres(spot,p.ll);
-    if(d>RADIUS)return say(`You're about ${d>=1000?(d/1000).toFixed(1)+" km":d+" m"} from ${p.name}. Photos need to be taken within ${RADIUS} m of the site.`,"err");
+    if(d>RADIUS)return say(`${ex.gps?"This photo was taken":"You're"} about ${d>=1000?(d/1000).toFixed(1)+" km":d+" m"} from ${p.name}. Photos need to be taken within ${RADIUS} m of the site.`,"err");
     const sc={storeys:null,total:null},wasNew=!(STATUS[key]&&STATUS[key].last);
     say("Uploading…");
     const [full,small]=await Promise.all([shrink(file,1600,.82),shrink(file,360,.7)]);
@@ -1183,7 +1192,7 @@ async function uploadFile(key,file){
     if(!r.ok){let m="";try{m=(await r.json()).message||""}catch(_){}if(/Too many|Lots of uploads/.test(m))return say(m,"err");throw new Error("row "+r.status)}
     track("upload",key);
     say("Photo added to the album. Thanks for keeping this site up to date.","ok");
-    const prev=STATUS[key];STATUS[key]={...(prev||{}),last:new Date(taken),photos30:((prev&&prev.photos30)||0)+1,...(sc.storeys!=null?{storeys:sc.storeys,at:new Date(taken)}:{}),...(sc.total?{total:(prev&&prev.total)||sc.total}:{})};
+    const prev=STATUS[key];STATUS[key]={...(prev||{}),last:new Date(Math.max(new Date(taken),(prev&&prev.last)||0)),photos30:((prev&&prev.photos30)||0)+(Date.now()-new Date(taken)<30*864e5?1:0),...(sc.storeys!=null?{storeys:sc.storeys,at:new Date(taken)}:{}),...(sc.total?{total:(prev&&prev.total)||sc.total}:{})};
     refreshStatusUI();
     await loadPhotos(key);loadAerial(p);
     added(p,taken,wasNew);

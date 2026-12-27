@@ -10,10 +10,10 @@ const code = [
   grab(/const topWhen=[^\n]*/), grab(/function stats\(p\)\{[\s\S]*?\n\}/), grab(/function stageFor\(p\)[^\n]*/),
   grab(/const PCT_WORDS=[^\n]*/), grab(/const pctShort=[^\n]*/), grab(/const dateLabel=[^\n]*/), grab(/const srcName=[^\n]*/),
   grab(/function verdict\(p,k\)\{[\s\S]*?\n\}/),
-  grab(/function metres\(a,b\)[^\n]*/), grab(/function busiest\(\)\{[\s\S]*?return best\}/),
+  grab(/function metres\(a,b\)[^\n]*/), grab(/const RADIUS=[^\n]*/), grab(/const fmtDay=[^\n]*|function fmtDay[^\n]*/), grab(/function photoProblem\([\s\S]*?\n\}/), grab(/function busiest\(\)\{[\s\S]*?return best\}/),
 ].join("\n");
-const ctx = { P: [] }; vm.createContext(ctx); vm.runInContext(code + "\nthis.api={stats,verdict,stageFor,PCT_WORDS,pctShort,busiest};", ctx);
-const { stats, verdict, stageFor, PCT_WORDS, pctShort, busiest } = ctx.api;
+const ctx = { P: [] }; vm.createContext(ctx); vm.runInContext(code + "\nthis.api={stats,verdict,stageFor,PCT_WORDS,pctShort,busiest,photoProblem};", ctx);
+const { stats, verdict, stageFor, PCT_WORDS, pctShort, busiest, photoProblem } = ctx.api;
 
 const ymOff = m => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + m); return d.toISOString().slice(0, 7); };
 const bto = (launch, ecd, delayed = "") => ({ kind: "BTO", name: "Test", launch, ecd, delayed, remark: delayed ? "Covid19: May delay up to 6 months(s) 2027-01-01" : "" });
@@ -75,5 +75,16 @@ t("only a verified override marks a project complete", () => {
   const vy = verdict(y, stats(y));
   assert.match(vy.t, /Early completion/);
   assert.match(vy.d, /TOP reported in 2026\. That is about 2 years ahead of the Dec 2028 date/);
+});
+t("older photos need their own saved date and location", () => {
+  const now = new Date(2026, 11, 28), day = n => new Date(now - n * 864e5), gps = [1.35, 103.85], launch = new Date(2025, 6, 1);
+  assert.strictEqual(photoProblem({ date: day(90), gps }, launch, now), "");
+  assert.strictEqual(photoProblem({ date: day(1), gps }, launch, now), "");
+  assert.strictEqual(photoProblem({ date: day(1) }, launch, now), "");   // just taken: the page then asks for the current location
+  assert.strictEqual(photoProblem({}, launch, now), "");
+  assert.match(photoProblem({ date: day(90) }, launch, now), /no location saved/);
+  assert.match(photoProblem({ gps }, launch, now), /date saved/);
+  assert.match(photoProblem({ date: day(900), gps }, launch, now), /before this project launched/);
+  assert.match(photoProblem({ date: day(-3), gps }, launch, now), /future/);
 });
 console.log(`\n${n} checks passed`);
