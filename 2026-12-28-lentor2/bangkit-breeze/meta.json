@@ -1,0 +1,43 @@
+{
+ "slug": "bangkit-breeze",
+ "name": "Bangkit BreezeBTO",
+ "frames": [
+  {
+   "i": 0,
+   "file": "sat_0.png",
+   "date": "Apr 2012",
+   "rel": "13 yrs before launch"
+  },
+  {
+   "i": 1,
+   "file": "sat_1.png",
+   "date": "Mar 2015",
+   "rel": "10 yrs before launch"
+  },
+  {
+   "i": 2,
+   "file": "sat_2.png",
+   "date": "Feb 2018",
+   "rel": "7 yrs before launch"
+  },
+  {
+   "i": 3,
+   "file": "sat_3.png",
+   "date": "Jan 2020",
+   "rel": "5 yrs before launch"
+  },
+  {
+   "i": 4,
+   "file": "sat_4.png",
+   "date": "Aug 2022",
+   "rel": "3 yrs before launch"
+  },
+  {
+   "i": 5,
+   "file": "sat_5.png",
+   "date": "May 2025",
+   "rel": "Around launch"
+  }
+ ],
+ "credit": "Imagery: Esri, Vantor, Earthstar Geographics, via World Imagery Wayback"
+}
