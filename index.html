@@ -232,6 +232,11 @@ body{background:var(--sky2)}
 .wrow .wsub.behind{color:var(--bad)}
 .wrow .wnew{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}.wrow .wnew b{color:var(--ink);font-weight:600}.wrow .wnew span{flex:none}
 .upd h3{font-size:1.2rem;margin:18px 0 4px}.upd ul{list-style:none;margin:0;padding:0}.upd li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}.upd li b{font-weight:600}.upd li span{flex:none;color:var(--muted)}
+.vid{margin:18px 0 16px}.vid:empty{display:none}.vid h3{font-size:1.2rem;margin:0 0 4px}
+.vbox{position:relative;display:block;width:100%;aspect-ratio:16/9;margin-top:8px;padding:0;border:0;border-radius:18px;overflow:hidden;background:#2B3A33;cursor:pointer}
+.vbox img,.vbox iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vbox .vplay{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:#FFB020;color:#2B2118;display:grid;place-items:center}
+.vcap{margin:8px 0 0;font-size:.92rem}.vcap b{font-weight:600}.vcap a{color:inherit}
 /* bottom sheet */
 #sheet{position:fixed;inset:0;z-index:1500}
 #sheet[hidden]{display:none}
@@ -846,6 +851,7 @@ function card(p){
     <div class="built" data-built="${esc(p.key)}">${builtHTML(p)}</div>
     <div class="verdict ${v.cls}"><b>${esc(v.t)}</b>${esc(v.d)}</div>
     <div class="upd">${updatesHTML(p)}</div>
+    <div class="vid">${videoHTML(p)}</div>
     ${p.ll?`<div class="aerial" data-aerial="${esc(p.key)}"><h3>From above</h3><p class="note">Satellite photos of this exact spot over the years. Drag back to see it before construction.</p><div class="abody"><p class="note">Loading satellite photos…</p></div></div>`:""}
     <div class="facts">
       <div>Launched<b>${fmtYM(k.L)}</b></div>
@@ -884,7 +890,7 @@ function sourcesHTML(p){
     <dt>Timeline %</dt><dd>Worked out by TOP Already? from the launch date and estimated date. Not an official figure.</dd>
     <dt>Verified milestones</dt><dd>None published for this project.</dd>
     <dt>Site photos</dt><dd>Shared by people near the site. Not checked by ${p.kind==="BTO"?"HDB":"the developer"}.</dd>
-    <dt>Satellite photos</dt><dd>Esri World Imagery Wayback (Esri, Vantor, Earthstar Geographics), loaded live. Dates are when each photo was captured.</dd>
+    ${videoFor(p)?"<dt>Site video</dt><dd>YouTube, checked daily and matched by title. It plays in YouTube's own player and belongs to its maker.</dd>":""}<dt>Satellite photos</dt><dd>Esri World Imagery Wayback (Esri, Vantor, Earthstar Geographics), loaded live. Dates are when each photo was captured.</dd>
   </dl><p><a href="privacy.html">How the numbers work</a></p></details>`;
 }
 /* ---------- Latest updates: dated changes from our own daily records (updates.json), newest site photo ---------- */
@@ -894,12 +900,28 @@ function updatesFor(p){
   const top=p.kind==="BTO"?"Completion":"TOP";
   const l=(UPD[p.kind+":"+p.name]||[]).map(([d,k,a,b])=>({d,t:k==="top"?`${top} confirmed: ${a.length===4?a:fmtYM(ym(a))}`:k==="blocks"?(a?`HDB's list went from ${a[0]} to ${b[0]} of ${b[1]} blocks`:`HDB's list shows ${b[0]} of ${b[1]} blocks completed`):`Estimate moved from ${fmtYM(ym(a))} to ${fmtYM(ym(b))}`}));
   const ph=STATUS[p.key];if(ph&&ph.last)l.push({d:new Date(+ph.last+288e5).toISOString().slice(0,10),t:"Latest site photo"});
+  const vd=videoFor(p);if(vd)l.push({d:vd.date.length>7?vd.date:vd.up,t:"New site video"});
   return l.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
 }
 function updatesHTML(p){const l=updatesFor(p);return l.length?`<h3>Latest updates</h3><ul>${l.slice(0,4).map(u=>`<li><b>${esc(u.t)}</b><span>${dayTxt(u.d)}</span></li>`).join("")}</ul>`:""}
+/* ---------- Newest progress video filmed at the site, found daily by scripts/videos.py (BTOs only). Matched by title, so say so. ---------- */
+let VIDS={};
+const videoFor=p=>p.done?null:(VIDS[p.key.split(":").slice(0,2).join(":")]||[])[0];
+const videoWhen=v=>v.date?(v.date.length>7?dayTxt(v.date):fmtYM(ym(v.date))):dayTxt(v.up);
+function videoHTML(p){
+  const v=videoFor(p);if(!v)return"";
+  return `<h3>At the site</h3><button type="button" class="vbox" data-video="${esc(v.id)}" aria-label="Play video: ${esc(v.title)}"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt=""><span class="vplay"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+    <p class="vcap"><b>${v.date?"Filmed":"Uploaded"} ${videoWhen(v)}</b> by <a href="https://www.youtube.com/channel/${esc(v.ch)}" target="_blank" rel="noopener">${esc(v.by)}</a></p>
+    <p class="note"><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">Watch on YouTube</a>. Found automatically by its title${v.date?", which also gives the date":""}. Wrong site? Tell us below.</p>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-video]");if(!b)return;
+  const d=document.createElement("div"),f=document.createElement("iframe");d.className="vbox";
+  f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.video)}?autoplay=1&playsinline=1&rel=0`;f.title="YouTube video player";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";
+  d.append(f);b.replaceWith(d)});
 async function loadUpdates(){
+  await fetch("videos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(x=>VIDS=x.videos||{}).catch(()=>{});
   await fetch("updates.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(u=>UPD=u).catch(()=>{});
-  render();const p=P.find(q=>q.key===SHEETKEY),el=$("#sheet .upd");if(p&&el)el.innerHTML=updatesHTML(p);
+  render();const p=P.find(q=>q.key===SHEETKEY),el=$("#sheet .upd");if(p&&el)el.innerHTML=updatesHTML(p);const ve=$("#sheet .vid");if(p&&ve&&!ve.querySelector("iframe"))ve.innerHTML=videoHTML(p);
 }
 function render(){
   const items=tracked.map(key=>P.find(p=>p.key===key)).filter(Boolean);
